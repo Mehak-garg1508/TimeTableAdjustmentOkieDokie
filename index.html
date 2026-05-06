@@ -1,0 +1,1605 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teacher's Adjustment System 2026-27</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        font-size: 15px;
+      }
+      @media print {
+        * {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+        html,
+        body {
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+        body > * {
+          display: none !important;
+        }
+        #print-area {
+          display: block !important;
+        }
+        #print-area {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100vw;
+          height: 100vh;
+          margin: 0;
+          padding: 10px 12px;
+          box-sizing: border-box;
+          background: white;
+          overflow: hidden;
+          font-family: Arial, sans-serif;
+        }
+        #print-area .school-header {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 14px;
+          border-bottom: 3px double #1e293b;
+          padding-bottom: 6px;
+          margin-bottom: 4px;
+        }
+        #print-area .school-logo {
+          width: 62px;
+          height: 62px;
+          border-radius: 50%;
+          border: 2px solid #1e293b;
+          object-fit: cover;
+          flex-shrink: 0;
+        }
+        #print-area .school-logo-placeholder {
+          width: 62px;
+          height: 62px;
+          border-radius: 50%;
+          border: 2px solid #1e293b;
+          background: #1e293b;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          font-size: 22px;
+          color: white;
+        }
+        #print-area .school-info {
+          text-align: center;
+        }
+        #print-area .school-name-main {
+          font-size: 20px;
+          font-weight: 900;
+          color: #1e293b;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+          margin: 0;
+          line-height: 1.1;
+        }
+        #print-area .school-name-main span {
+          color: #dc2626;
+        }
+        #print-area .school-type {
+          font-size: 13px;
+          font-weight: 700;
+          color: #1e40af;
+          letter-spacing: 2px;
+          text-transform: uppercase;
+          margin: 1px 0;
+        }
+        #print-area .school-address {
+          font-size: 10px;
+          color: #475569;
+          margin: 1px 0;
+        }
+        #print-area .reg-title {
+          text-align: center;
+          font-size: 13px;
+          font-weight: 700;
+          text-decoration: underline;
+          text-transform: uppercase;
+          letter-spacing: 1px;
+          margin: 3px 0;
+          color: #1e293b;
+        }
+        #print-area .date-bar {
+          display: flex;
+          justify-content: space-between;
+          font-size: 11px;
+          font-weight: 600;
+          color: #334155;
+          margin-bottom: 4px;
+          padding: 0 2px;
+        }
+        #print-area table {
+          width: 100%;
+          border-collapse: collapse;
+          table-layout: fixed;
+          font-size: 10.5px;
+          font-family: Arial, sans-serif;
+        }
+        #print-area th {
+          border: 1.5px solid #334155 !important;
+          padding: 4px 5px !important;
+          background: #1e293b;
+          color: white;
+          font-weight: 700;
+          text-align: center;
+        }
+        #print-area td {
+          border: 1.5px solid #64748b !important;
+          padding: 3px 5px !important;
+          overflow: hidden;
+          word-break: break-word;
+          vertical-align: middle;
+        }
+        #print-area .period-cell {
+          background: #1e293b !important;
+          color: white !important;
+          text-align: center;
+          font-weight: 700;
+        }
+        #print-area .period-cell .p-label {
+          font-size: 12px;
+          font-weight: 800;
+          display: block;
+        }
+        #print-area .period-cell .p-time {
+          font-size: 8.5px;
+          font-weight: 400;
+          color: #94a3b8;
+          display: block;
+          margin-top: 1px;
+        }
+        #print-area .row-class {
+          background: #fffbeb !important;
+          color: #92400e;
+          font-weight: 700;
+          font-size: 10px;
+          white-space: nowrap;
+        }
+        #print-area .row-sub {
+          background: #f0fdf4 !important;
+          color: #166534;
+          font-weight: 700;
+          font-size: 10px;
+          white-space: nowrap;
+        }
+        #print-area .row-sign {
+          background: #faf5ff !important;
+          color: #6b21a8;
+          font-weight: 700;
+          font-size: 10px;
+          white-space: nowrap;
+        }
+        #print-area .val-class {
+          display: block;
+          text-align: center;
+          font-weight: 800;
+          color: #1e40af;
+          font-size: 11px;
+        }
+        #print-area .val-sub {
+          display: block;
+          text-align: center;
+          font-weight: 700;
+          color: #166534;
+          font-size: 11px;
+        }
+        #print-area .val-free {
+          display: block;
+          text-align: center;
+          color: #94a3b8;
+          font-style: italic;
+          font-size: 10px;
+        }
+        #print-area .sign-space {
+          display: block;
+          height: 18px;
+        }
+        #print-area .break-row td {
+          background: #fef9c3 !important;
+          text-align: center;
+          font-weight: 700;
+          color: #854d0e;
+          font-size: 10px;
+          padding: 3px !important;
+          border: 1.5px solid #ca8a04 !important;
+        }
+        #print-area .footer-row td {
+          background: #f8fafc !important;
+          font-weight: 700;
+          font-size: 11px;
+          color: #1e293b;
+          padding: 4px 6px !important;
+          height: 26px;
+        }
+        #print-area .sign-footer {
+          display: flex;
+          justify-content: space-between;
+          margin-top: 4px;
+          font-size: 11px;
+          font-weight: 700;
+          color: #1e293b;
+          padding: 0 4px;
+        }
+        table {
+          page-break-inside: avoid;
+        }
+        tr {
+          page-break-inside: avoid;
+        }
+      }
+      @media screen {
+        #print-area {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="print-area"></div>
+
+    <script type="text/babel">
+      const { useState, useCallback, useEffect, useRef } = React;
+
+      const PERIODS = [
+        { label: "1st", time: "8:40-9:20" },
+        { label: "2nd", time: "9:20-10:00" },
+        { label: "3rd", time: "10:00-10:40" },
+        { label: "4th", time: "10:50-11:30" },
+        { label: "5th", time: "11:30-12:05" },
+        { label: "6th", time: "12:25-1:05" },
+        { label: "7th", time: "1:05-1:40" },
+        { label: "8th", time: "1:40-2:15" },
+        { label: "Diary", time: "Diary" },
+      ];
+
+      const BREAK_AFTER_IDX = 4;
+      const DAYS = [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ];
+
+      // ── LocalStorage helpers ─────────────────────────────────────────────────
+      const LS_SCHOOL_KEY = "tas_school_info";
+      const LS_LOGO_KEY = "tas_school_logo";
+
+      function saveSchoolInfo(info) {
+        // Logo alag save karo (bada data)
+        const { logoUrl, ...rest } = info;
+        localStorage.setItem(LS_SCHOOL_KEY, JSON.stringify(rest));
+        if (logoUrl) localStorage.setItem(LS_LOGO_KEY, logoUrl);
+      }
+
+      function loadSchoolInfo() {
+        const defaults = {
+          name1: "GITA NIKETAN",
+          name2: "AWASIYA",
+          type: "VIDYALAYA",
+          address: "Salarpur Road, Kurukshetra (Haryana)",
+          phone: "Ph: 01744-270896, 259084",
+          logoUrl: "",
+        };
+        try {
+          const saved = localStorage.getItem(LS_SCHOOL_KEY);
+          const logo = localStorage.getItem(LS_LOGO_KEY) || "";
+          if (saved)
+            return { ...defaults, ...JSON.parse(saved), logoUrl: logo };
+        } catch {}
+        return defaults;
+      }
+
+      // ── CSV Parser ────────────────────────────────────────────────────────────
+      function parseCSV(csvText) {
+        const rows = [];
+        for (const line of csvText.split("\n")) {
+          if (!line.trim()) continue;
+          const cols = [];
+          let cur = "";
+          let inQ = false;
+          for (const ch of line) {
+            if (ch === '"') {
+              inQ = !inQ;
+            } else if (ch === "," && !inQ) {
+              cols.push(cur.trim());
+              cur = "";
+            } else cur += ch;
+          }
+          cols.push(cur.trim());
+          rows.push(cols);
+        }
+        return rows;
+      }
+
+      function isDay(val) {
+        return /^(monday|tuesday|wednesday|thursday|friday|saturday|sunday)$/i.test(
+          val.trim(),
+        );
+      }
+      function isClass(val) {
+        return /^(I{1,3}|IV|V|VI{0,3}|VIII|IX|X{1,2}|XI{0,2}|XII|\d{1,2})[\s\-]?[A-Z]\d?$/i.test(
+          val.trim(),
+        );
+      }
+      function isTeacherName(val) {
+        const v = val.trim();
+        if (v.length < 4) return false;
+        if (/^\d+$/.test(v)) return false;
+        if (isClass(v) || isDay(v)) return false;
+        if (
+          /^(days|periods?|load|sr\.?no?|s\.no|name|teacher|subject|class|time|date|schedule|free|off|break|recess|lunch|assembly|diary)$/i.test(
+            v,
+          )
+        )
+          return false;
+        if (/^\d+[\.\)]\s*/.test(v)) return false;
+        const letters = (v.match(/[a-zA-Z]/g) || []).length;
+        return letters / v.length >= 0.65;
+      }
+
+      function extractTeachers(rows) {
+        const teachers = [];
+        const seen = new Set();
+        let i = 0;
+        while (i < rows.length) {
+          const row = rows[i];
+          const fc = (row[0] ?? "").trim(),
+            sc = (row[1] ?? "").trim();
+          let name = "";
+          if (isTeacherName(fc)) name = fc;
+          else if (isTeacherName(sc) && !isTeacherName(fc)) name = sc;
+          else {
+            const s = fc.replace(/^[\d.\-\s]+/, "").trim();
+            if (isTeacherName(s) && s.length > 3) name = s;
+          }
+
+          if (name && !seen.has(name.toLowerCase())) {
+            const schedule = {};
+            let j = i + 1;
+            let daysFound = 0;
+            while (j < rows.length && daysFound < 8) {
+              const r = rows[j];
+              const dc = (r[0] ?? "").trim();
+              if (isDay(dc)) {
+                const dk =
+                  dc.charAt(0).toUpperCase() + dc.slice(1).toLowerCase();
+                const periods = [];
+                for (let p = 1; p <= 9; p++) periods.push((r[p] ?? "").trim());
+                schedule[dk] = periods;
+                daysFound++;
+              } else if (
+                isTeacherName(dc) ||
+                isTeacherName((r[1] ?? "").trim())
+              )
+                break;
+              j++;
+            }
+            if (daysFound > 0) {
+              seen.add(name.toLowerCase());
+              teachers.push({ name, schedule });
+              i = j;
+              continue;
+            }
+          }
+          i++;
+        }
+        return teachers;
+      }
+
+      function getTodayDay() {
+        const days = [
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ];
+        return days[new Date().getDay()] ?? "Monday";
+      }
+
+      function isPeriodFree(teacher, day, idx) {
+        const v = (teacher.schedule[day]?.[idx] ?? "").trim();
+        return v === "" || v.toLowerCase() === "free" || v === "—" || v === "-";
+      }
+
+      function getFreePeriodCounts(teacher, day) {
+        let before = 0,
+          after = 0;
+        for (let i = 0; i <= BREAK_AFTER_IDX; i++)
+          if (isPeriodFree(teacher, day, i)) before++;
+        for (let i = BREAK_AFTER_IDX + 1; i < PERIODS.length; i++)
+          if (isPeriodFree(teacher, day, i)) after++;
+        return { before, after };
+      }
+
+      function getAvailableSubstitutes(
+        teachers,
+        columns,
+        currentColId,
+        periodIdx,
+        day,
+      ) {
+        const absent = new Set(
+          columns.map((c) => c.selectedTeacher).filter(Boolean),
+        );
+        const alreadySub = new Set(
+          columns
+            .filter((c) => c.id !== currentColId)
+            .map((c) => c.substituteTeacher[periodIdx])
+            .filter(Boolean),
+        );
+        return teachers
+          .filter(
+            (t) =>
+              !absent.has(t.name) &&
+              !alreadySub.has(t.name) &&
+              isPeriodFree(t, day, periodIdx),
+          )
+          .map((t) => {
+            const { before, after } = getFreePeriodCounts(t, day);
+            return { ...t, freeBefore: before, freeAfter: after };
+          });
+      }
+
+      // ── BUILD PRINT HTML ─────────────────────────────────────────────────────
+      function buildPrintHTML(columns, PERIODS, date, selectedDay, schoolInfo) {
+        const totalCols = columns.length;
+        const teacherW = Math.floor((100 - 9 - 6 - 5) / totalCols);
+
+        const logoHTML = schoolInfo.logoUrl
+          ? `<img src="${schoolInfo.logoUrl}" class="school-logo" alt="logo"/>`
+          : `<div class="school-logo-placeholder">🏫</div>`;
+
+        const headerHTML = `
+        <div class="school-header">
+          ${logoHTML}
+          <div class="school-info">
+            <div class="school-name-main">${schoolInfo.name1} <span>${schoolInfo.name2}</span></div>
+            <div class="school-type">${schoolInfo.type}</div>
+            <div class="school-address">${schoolInfo.address}</div>
+            <div class="school-address">${schoolInfo.phone}</div>
+          </div>
+        </div>
+        <div class="reg-title">Teacher's Adjustment Register (Session: 2026-27)</div>
+        <div class="date-bar">
+          <span>Date: <strong>${date}</strong></span>
+          <span>Day: <strong>${selectedDay}</strong></span>
+        </div>
+      `;
+
+        // ── thead: Row1 = Period/Time + "TEACHERS ON LEAVE" (common merged)
+        //          Row2 = blank period cols + each teacher name
+        const theadHTML = `
+        <tr>
+          <th colspan="3" rowspan="2"
+            style="width:20%;text-align:center;vertical-align:middle;font-size:11px;letter-spacing:1px;">
+            Period / Time
+          </th>
+          <th colspan="${totalCols}"
+            style="text-align:center;font-size:13px;letter-spacing:3px;font-weight:900;
+                   background:#1e293b;border-bottom:2px solid #475569!important;">
+            TEACHERS ON LEAVE
+          </th>
+        </tr>
+        <tr>
+          ${columns
+            .map(
+              (col) => `
+            <th style="width:${teacherW}%;background:#1e3a5f;padding:5px 4px!important;">
+              <div style="font-size:12px;font-weight:800;color:white;">
+                ${col.selectedTeacher || "— Not Selected —"}
+              </div>
+              <div style="font-size:8.5px;font-weight:400;color:#93c5fd;margin-top:1px;">
+                ${col.selectedDay}
+              </div>
+            </th>`,
+            )
+            .join("")}
+        </tr>
+      `;
+
+        let tbodyHTML = "";
+        PERIODS.forEach((period, pIdx) => {
+          // CLASS ROW
+          tbodyHTML += `<tr>
+          <td rowspan="3" class="period-cell" style="width:5%;text-align:center;">
+            <span class="p-label">${period.label}</span>
+          </td>
+          <td rowspan="3" class="period-cell" style="width:7%;text-align:center;">
+            <span class="p-time">${period.time}</span>
+          </td>
+          <td class="row-class" style="width:6%;">📚 Class</td>
+          ${columns
+            .map((col) => {
+              const cv = col.classValues[pIdx] ?? "";
+              const isFree =
+                col.selectedTeacher &&
+                (cv.trim() === "" || cv.trim().toLowerCase() === "free");
+              return `<td style="width:${teacherW}%;text-align:center;">
+              ${
+                isFree
+                  ? `<span class="val-free">Free</span>`
+                  : `<span class="val-class">${cv || ""}</span>`
+              }
+            </td>`;
+            })
+            .join("")}
+        </tr>`;
+
+          // SUB ROW
+          tbodyHTML += `<tr>
+          <td class="row-sub">👤 Teacher</td>
+          ${columns
+            .map((col) => {
+              const cv = col.classValues[pIdx] ?? "";
+              const isFree = col.selectedTeacher
+                ? cv.trim() === "" || cv.trim().toLowerCase() === "free"
+                : true;
+              const sub = col.substituteTeacher[pIdx] || "";
+              return `<td style="text-align:center;">
+              ${isFree ? `<span class="val-free"></span>` : `<span class="val-sub">${sub}</span>`}
+            </td>`;
+            })
+            .join("")}
+        </tr>`;
+
+          // SIGN ROW
+          tbodyHTML += `<tr>
+          <td class="row-sign">✍️ Sign</td>
+          ${columns.map(() => `<td><span class="sign-space"></span></td>`).join("")}
+        </tr>`;
+
+          // BREAK ROW
+          if (pIdx === BREAK_AFTER_IDX) {
+            tbodyHTML += `<tr class="break-row">
+            <td colspan="${3 + totalCols}">━━━ MAJOR BREAK (12:05 – 12:25) ━━━</td>
+          </tr>`;
+          }
+        });
+
+        // ── Footer: sirf PRINCIPAL + INCHARGE, teacher naam nahi ──
+        const tfootHTML = `
+        <tr class="footer-row">
+          <td colspan="${3 + totalCols}" style="padding:5px 8px!important;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span>PRINCIPAL</span>
+              <span>TIME-TABLE ADJUSTMENT INCHARGE</span>
+            </div>
+          </td>
+        </tr>
+      `;
+
+        return `
+        ${headerHTML}
+        <table>
+          <thead>${theadHTML}</thead>
+          <tbody>${tbodyHTML}</tbody>
+          <tfoot>${tfootHTML}</tfoot>
+        </table>
+      `;
+      }
+
+      // ════════════════════════════════════════════════════════════════════════
+      function App() {
+        // ── School info: localStorage se load karo ─────────────────────────
+        const [schoolInfo, setSchoolInfo] = useState(() => loadSchoolInfo());
+        const [showSchoolEdit, setShowSchoolEdit] = useState(false);
+        const logoInputRef = useRef(null);
+
+        const [sheetUrl, setSheetUrl] = useState("");
+        const [loading, setLoading] = useState(false);
+        const [error, setError] = useState("");
+        const [teachers, setTeachers] = useState([]);
+        const [loaded, setLoaded] = useState(false);
+        const [selectedDay, setSelectedDay] = useState(getTodayDay());
+        const [date, setDate] = useState(
+          new Date().toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+          }),
+        );
+        const [columns, setColumns] = useState([
+          {
+            id: 1,
+            selectedTeacher: "",
+            selectedDay: getTodayDay(),
+            substituteTeacher: Array(9).fill(""),
+            classValues: Array(9).fill(""),
+          },
+        ]);
+
+        // ── Save schoolInfo to localStorage whenever it changes ─────────────
+        useEffect(() => {
+          saveSchoolInfo(schoolInfo);
+        }, [schoolInfo]);
+
+        // ── Print area update ────────────────────────────────────────────────
+        useEffect(() => {
+          const pa = document.getElementById("print-area");
+          if (!pa || !loaded) return;
+          pa.innerHTML = buildPrintHTML(
+            columns,
+            PERIODS,
+            date,
+            selectedDay,
+            schoolInfo,
+          );
+        }, [columns, date, selectedDay, loaded, schoolInfo]);
+
+        // ── Logo upload ──────────────────────────────────────────────────────
+        const handleLogoUpload = (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const newInfo = { ...schoolInfo, logoUrl: ev.target.result };
+            setSchoolInfo(newInfo);
+            // Immediately save logo to localStorage
+            localStorage.setItem(LS_LOGO_KEY, ev.target.result);
+          };
+          reader.readAsDataURL(file);
+          // Reset input so same file can be re-selected
+          e.target.value = "";
+        };
+
+        // ── Remove logo ──────────────────────────────────────────────────────
+        const handleRemoveLogo = () => {
+          setSchoolInfo((prev) => ({ ...prev, logoUrl: "" }));
+          localStorage.removeItem(LS_LOGO_KEY);
+        };
+
+        // ── Fetch sheet ──────────────────────────────────────────────────────
+        const fetchSheet = useCallback(async () => {
+          if (!sheetUrl.includes("docs.google.com")) {
+            setError("Sahi Google Sheet link daalein!");
+            return;
+          }
+          setError("");
+          setLoading(true);
+          setLoaded(false);
+          try {
+            const sheetId = sheetUrl.split("/d/")[1]?.split("/")[0];
+            if (!sheetId) throw new Error("Bad URL");
+            const res = await fetch(
+              `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv`,
+            );
+            if (!res.ok) throw new Error("Fetch failed");
+            const text = await res.text();
+            const rows = parseCSV(text);
+            const extracted = extractTeachers(rows);
+            if (extracted.length === 0) {
+              setError(
+                "Koi teacher data nahi mila. Sheet publicly shared hai?",
+              );
+              return;
+            }
+            setTeachers(extracted);
+            const today = getTodayDay();
+            setSelectedDay(today);
+            setColumns([
+              {
+                id: 1,
+                selectedTeacher: "",
+                selectedDay: today,
+                substituteTeacher: Array(9).fill(""),
+                classValues: Array(9).fill(""),
+              },
+            ]);
+            setLoaded(true);
+          } catch {
+            setError(
+              "Sheet load nahi hui. Publicly shared hai? (Anyone with link → Viewer)",
+            );
+          } finally {
+            setLoading(false);
+          }
+        }, [sheetUrl]);
+
+        const handleTeacherSelect = (colId, name) =>
+          setColumns((prev) =>
+            prev.map((col) => {
+              if (col.id !== colId) return col;
+              const t = teachers.find((t) => t.name === name);
+              const ds =
+                t?.schedule[col.selectedDay] ??
+                t?.schedule[Object.keys(t?.schedule ?? {})[0]] ??
+                [];
+              return {
+                ...col,
+                selectedTeacher: name,
+                classValues: Array(9)
+                  .fill("")
+                  .map((_, i) => ds[i] ?? ""),
+                substituteTeacher: Array(9).fill(""),
+              };
+            }),
+          );
+
+        const handleDayChange = (colId, day) =>
+          setColumns((prev) =>
+            prev.map((col) => {
+              if (col.id !== colId) return col;
+              const t = teachers.find((t) => t.name === col.selectedTeacher);
+              if (!t)
+                return {
+                  ...col,
+                  selectedDay: day,
+                  substituteTeacher: Array(9).fill(""),
+                };
+              const ds = t.schedule[day] ?? [];
+              return {
+                ...col,
+                selectedDay: day,
+                classValues: Array(9)
+                  .fill("")
+                  .map((_, i) => ds[i] ?? ""),
+                substituteTeacher: Array(9).fill(""),
+              };
+            }),
+          );
+
+        const handleGlobalDayChange = (day) => {
+          setSelectedDay(day);
+          setColumns((prev) =>
+            prev.map((col) => {
+              const t = teachers.find((t) => t.name === col.selectedTeacher);
+              if (!t)
+                return {
+                  ...col,
+                  selectedDay: day,
+                  substituteTeacher: Array(9).fill(""),
+                };
+              const ds = t.schedule[day] ?? [];
+              return {
+                ...col,
+                selectedDay: day,
+                classValues: Array(9)
+                  .fill("")
+                  .map((_, i) => ds[i] ?? ""),
+                substituteTeacher: Array(9).fill(""),
+              };
+            }),
+          );
+        };
+
+        const updateClassValue = (colId, pIdx, val) =>
+          setColumns((prev) =>
+            prev.map((col) => {
+              if (col.id !== colId) return col;
+              const cv = [...col.classValues];
+              cv[pIdx] = val;
+              return { ...col, classValues: cv };
+            }),
+          );
+
+        const updateSubstitute = (colId, pIdx, val) =>
+          setColumns((prev) =>
+            prev.map((col) => {
+              if (col.id !== colId) return col;
+              const st = [...col.substituteTeacher];
+              st[pIdx] = val;
+              return { ...col, substituteTeacher: st };
+            }),
+          );
+
+        const addColumn = () => {
+          const nextId = Math.max(...columns.map((c) => c.id)) + 1;
+          setColumns((prev) => [
+            ...prev,
+            {
+              id: nextId,
+              selectedTeacher: "",
+              selectedDay,
+              substituteTeacher: Array(9).fill(""),
+              classValues: Array(9).fill(""),
+            },
+          ]);
+        };
+
+        const removeColumn = (colId) => {
+          if (columns.length === 1) return;
+          setColumns((prev) => prev.filter((c) => c.id !== colId));
+        };
+
+        const handlePrint = () => {
+          const pa = document.getElementById("print-area");
+          if (pa)
+            pa.innerHTML = buildPrintHTML(
+              columns,
+              PERIODS,
+              date,
+              selectedDay,
+              schoolInfo,
+            );
+          window.print();
+        };
+
+        return (
+          <div
+            className="min-h-screen bg-slate-100"
+            style={{ fontSize: "15px" }}
+          >
+            {/* ── SCHOOL HEADER ── */}
+            <div className="bg-white border-b-4 border-slate-800 shadow-md">
+              <div className="max-w-screen-xl mx-auto px-6 py-4 flex items-center justify-between gap-4 flex-wrap">
+                {/* Logo + School Name */}
+                <div className="flex items-center gap-4">
+                  {/* Logo circle */}
+                  <div className="relative flex-shrink-0">
+                    <div
+                      className="w-20 h-20 rounded-full border-4 border-slate-800 overflow-hidden flex items-center justify-center bg-slate-100 cursor-pointer hover:opacity-80 transition"
+                      onClick={() => logoInputRef.current?.click()}
+                      title="Click to change logo"
+                    >
+                      {schoolInfo.logoUrl ? (
+                        <img
+                          src={schoolInfo.logoUrl}
+                          alt="logo"
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <span style={{ fontSize: "32px" }}>🏫</span>
+                      )}
+                    </div>
+                    {/* Remove logo button - sirf tab dikhao jab logo laga ho */}
+                    {schoolInfo.logoUrl && (
+                      <button
+                        onClick={handleRemoveLogo}
+                        title="Remove logo"
+                        className="absolute -top-1 -right-1 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center hover:bg-red-600 transition shadow"
+                        style={{ fontSize: "13px", lineHeight: 1 }}
+                      >
+                        ✕
+                      </button>
+                    )}
+                  </div>
+                  <input
+                    ref={logoInputRef}
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={handleLogoUpload}
+                  />
+
+                  {/* School text info */}
+                  <div>
+                    <div
+                      style={{
+                        fontSize: "24px",
+                        fontWeight: 900,
+                        letterSpacing: "1px",
+                        lineHeight: 1.1,
+                      }}
+                    >
+                      <span className="text-slate-900">
+                        {schoolInfo.name1}{" "}
+                      </span>
+                      <span className="text-red-600">{schoolInfo.name2}</span>
+                    </div>
+                    <div
+                      style={{
+                        fontSize: "15px",
+                        fontWeight: 700,
+                        color: "#1d4ed8",
+                        letterSpacing: "3px",
+                      }}
+                    >
+                      {schoolInfo.type}
+                    </div>
+                    <div style={{ fontSize: "13px", color: "#64748b" }}>
+                      {schoolInfo.address}
+                    </div>
+                    <div style={{ fontSize: "13px", color: "#64748b" }}>
+                      {schoolInfo.phone}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right side */}
+                <div className="text-right flex-shrink-0">
+                  <div
+                    style={{
+                      fontSize: "18px",
+                      fontWeight: 800,
+                      color: "#1e293b",
+                    }}
+                    className="uppercase tracking-wide"
+                  >
+                    Teacher's Adjustment System
+                  </div>
+                  <div style={{ fontSize: "13px", color: "#64748b" }}>
+                    Academic Year 2026-27
+                  </div>
+                  <button
+                    onClick={() => setShowSchoolEdit(!showSchoolEdit)}
+                    className="mt-2 bg-slate-800 text-white px-4 py-1.5 rounded-lg text-sm font-semibold hover:bg-slate-600 transition"
+                  >
+                    {showSchoolEdit ? "✅ Close Edit" : "✏️ Edit School Info"}
+                  </button>
+                </div>
+              </div>
+
+              {/* ── Edit Panel ── */}
+              {showSchoolEdit && (
+                <div className="max-w-screen-xl mx-auto px-6 pb-5">
+                  <div className="bg-slate-50 border border-slate-300 rounded-xl p-4">
+                    <h3
+                      className="font-bold text-slate-700 mb-3"
+                      style={{ fontSize: "15px" }}
+                    >
+                      ✏️ School Information Edit
+                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-600 mb-1">
+                          School Name Part 1
+                        </label>
+                        <input
+                          value={schoolInfo.name1}
+                          onChange={(e) =>
+                            setSchoolInfo((p) => ({
+                              ...p,
+                              name1: e.target.value,
+                            }))
+                          }
+                          className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-400"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-600 mb-1">
+                          School Name Part 2{" "}
+                          <span className="text-red-500">(Red color)</span>
+                        </label>
+                        <input
+                          value={schoolInfo.name2}
+                          onChange={(e) =>
+                            setSchoolInfo((p) => ({
+                              ...p,
+                              name2: e.target.value,
+                            }))
+                          }
+                          className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-400"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-600 mb-1">
+                          School Type
+                        </label>
+                        <input
+                          value={schoolInfo.type}
+                          onChange={(e) =>
+                            setSchoolInfo((p) => ({
+                              ...p,
+                              type: e.target.value,
+                            }))
+                          }
+                          className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-400"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-600 mb-1">
+                          Address
+                        </label>
+                        <input
+                          value={schoolInfo.address}
+                          onChange={(e) =>
+                            setSchoolInfo((p) => ({
+                              ...p,
+                              address: e.target.value,
+                            }))
+                          }
+                          className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-400"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-600 mb-1">
+                          Phone
+                        </label>
+                        <input
+                          value={schoolInfo.phone}
+                          onChange={(e) =>
+                            setSchoolInfo((p) => ({
+                              ...p,
+                              phone: e.target.value,
+                            }))
+                          }
+                          className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-400"
+                        />
+                      </div>
+                      <div className="flex flex-col gap-2">
+                        <label className="block text-xs font-semibold text-slate-600 mb-1">
+                          Logo
+                        </label>
+                        <button
+                          onClick={() => logoInputRef.current?.click()}
+                          className="bg-blue-600 text-white px-3 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700"
+                        >
+                          📷{" "}
+                          {schoolInfo.logoUrl ? "Change Logo" : "Upload Logo"}
+                        </button>
+                        {schoolInfo.logoUrl && (
+                          <button
+                            onClick={handleRemoveLogo}
+                            className="bg-red-500 text-white px-3 py-2 rounded-lg text-sm font-semibold hover:bg-red-600"
+                          >
+                            🗑️ Remove Logo
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                    <p className="text-xs text-slate-500 mt-3">
+                      💾 Sab changes automatically save hote hain — page refresh
+                      ke baad bhi rahenge
+                    </p>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* ── MAIN CONTENT ── */}
+            <div className="max-w-screen-xl mx-auto p-4 md:p-6">
+              {/* URL Input */}
+              <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-5 mb-5">
+                <label
+                  style={{ fontSize: "15px" }}
+                  className="block font-semibold text-slate-700 mb-2"
+                >
+                  Google Sheet URL
+                </label>
+                <div className="flex gap-3 flex-col sm:flex-row">
+                  <input
+                    type="url"
+                    value={sheetUrl}
+                    onChange={(e) => {
+                      setSheetUrl(e.target.value);
+                      setLoaded(false);
+                    }}
+                    placeholder="https://docs.google.com/spreadsheets/d/..."
+                    style={{ fontSize: "14px" }}
+                    className="flex-1 px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900"
+                  />
+                  <button
+                    onClick={fetchSheet}
+                    disabled={loading}
+                    style={{ fontSize: "15px" }}
+                    className="bg-slate-900 text-white px-6 py-3 rounded-lg font-semibold hover:bg-slate-700 disabled:opacity-50 whitespace-nowrap"
+                  >
+                    {loading ? "⏳ Loading..." : "Load Sheet"}
+                  </button>
+                </div>
+                {error && (
+                  <div
+                    style={{ fontSize: "14px" }}
+                    className="mt-3 bg-red-50 border border-red-200 rounded-lg px-4 py-3 text-red-700"
+                  >
+                    {error}
+                  </div>
+                )}
+                {loaded && (
+                  <div
+                    style={{ fontSize: "14px" }}
+                    className="mt-3 bg-green-50 border border-green-200 rounded-lg px-4 py-3 text-green-700"
+                  >
+                    ✅ <strong>{teachers.length} teachers</strong> loaded!
+                    &nbsp;·&nbsp; Days:{" "}
+                    <strong>
+                      {[
+                        ...new Set(
+                          teachers.flatMap((t) => Object.keys(t.schedule)),
+                        ),
+                      ].join(", ")}
+                    </strong>
+                  </div>
+                )}
+              </div>
+
+              {/* Adjustment Table */}
+              {loaded && (
+                <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                      <h2
+                        style={{ fontSize: "17px" }}
+                        className="font-bold text-slate-900 uppercase tracking-wide"
+                      >
+                        Teacher's Adjustment Register
+                      </h2>
+                      <p
+                        style={{ fontSize: "13px" }}
+                        className="text-slate-500 mt-1"
+                      >
+                        Date:{" "}
+                        <span className="font-semibold text-slate-700">
+                          {date}
+                        </span>
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <input
+                        type="text"
+                        value={date}
+                        onChange={(e) => setDate(e.target.value)}
+                        style={{ fontSize: "14px" }}
+                        className="border border-slate-300 rounded-lg px-3 py-2 w-32"
+                      />
+                      <select
+                        value={selectedDay}
+                        onChange={(e) => handleGlobalDayChange(e.target.value)}
+                        style={{ fontSize: "14px" }}
+                        className="border border-slate-300 rounded-lg px-3 py-2 font-semibold text-slate-700"
+                      >
+                        {DAYS.map((d) => (
+                          <option key={d} value={d}>
+                            {d}
+                          </option>
+                        ))}
+                      </select>
+                      <button
+                        onClick={addColumn}
+                        style={{ fontSize: "14px" }}
+                        className="bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-700"
+                      >
+                        + Add Column
+                      </button>
+                      <button
+                        onClick={handlePrint}
+                        style={{ fontSize: "14px" }}
+                        className="bg-slate-800 text-white px-4 py-2 rounded-lg font-semibold hover:bg-slate-600"
+                      >
+                        🖨️ Print
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Legend */}
+                  <div className="mb-4 flex items-center gap-2 flex-wrap">
+                    <span
+                      style={{ fontSize: "13px" }}
+                      className="bg-slate-100 text-slate-600 px-3 py-1.5 rounded-full font-medium"
+                    >
+                      💡 <strong>Name (before,after)</strong> = break se pehle
+                      aur baad free lectures
+                    </span>
+                    <span
+                      style={{ fontSize: "13px" }}
+                      className="bg-yellow-50 text-yellow-700 px-3 py-1.5 rounded-full font-medium border border-yellow-200"
+                    >
+                      Break = 5th period ke baad
+                    </span>
+                  </div>
+
+                  <div className="overflow-x-auto">
+                    <table
+                      className="w-full border-collapse"
+                      style={{ fontSize: "14px" }}
+                    >
+                      <thead>
+                        {/* Row 1: Period/Time + Common "TEACHERS ON LEAVE" */}
+                        <tr className="bg-slate-900 text-white">
+                          <th
+                            colSpan={3}
+                            rowSpan={2}
+                            className="border border-slate-700 px-3 py-3 text-center font-semibold uppercase align-middle"
+                          >
+                            Period / Time
+                          </th>
+                          <th
+                            colSpan={columns.length}
+                            className="border border-slate-700 px-3 py-2 text-center font-bold uppercase"
+                            style={{ fontSize: "16px", letterSpacing: "3px" }}
+                          >
+                            TEACHERS ON LEAVE
+                          </th>
+                        </tr>
+                        {/* Row 2: Individual teacher names */}
+                        <tr className="bg-slate-800 text-white">
+                          {columns.map((col) => (
+                            <th
+                              key={col.id}
+                              className="border border-slate-700 px-3 py-2 min-w-[240px]"
+                            >
+                              <div className="flex items-center justify-between">
+                                <div className="text-left">
+                                  <div
+                                    style={{ fontSize: "14px" }}
+                                    className="font-bold"
+                                  >
+                                    {col.selectedTeacher ||
+                                      "— Select Teacher —"}
+                                  </div>
+                                  {col.selectedTeacher && (
+                                    <div
+                                      style={{
+                                        fontSize: "11px",
+                                        color: "#93c5fd",
+                                      }}
+                                    >
+                                      {col.selectedDay}
+                                    </div>
+                                  )}
+                                </div>
+                                {columns.length > 1 && (
+                                  <button
+                                    onClick={() => removeColumn(col.id)}
+                                    className="text-red-300 hover:text-white ml-2 flex-shrink-0"
+                                    style={{ fontSize: "18px" }}
+                                  >
+                                    ✕
+                                  </button>
+                                )}
+                              </div>
+                            </th>
+                          ))}
+                        </tr>
+
+                        {/* Absent Teacher selector row */}
+                        <tr className="bg-blue-50">
+                          <td
+                            colSpan={3}
+                            className="border border-slate-300 px-3 py-2 font-bold text-slate-700 text-center"
+                            style={{ fontSize: "14px" }}
+                          >
+                            Absent Teacher
+                          </td>
+                          {columns.map((col) => (
+                            <td
+                              key={col.id}
+                              className="border border-slate-300 px-2 py-2"
+                            >
+                              <select
+                                value={col.selectedTeacher}
+                                onChange={(e) =>
+                                  handleTeacherSelect(col.id, e.target.value)
+                                }
+                                style={{ fontSize: "14px" }}
+                                className="w-full border-2 border-blue-400 rounded-lg px-2 py-2 bg-white text-blue-900 font-bold mb-2"
+                              >
+                                <option value="">
+                                  -- Select Absent Teacher --
+                                </option>
+                                {teachers.map((t) => (
+                                  <option key={t.name} value={t.name}>
+                                    {t.name}
+                                  </option>
+                                ))}
+                              </select>
+                              <select
+                                value={col.selectedDay}
+                                onChange={(e) =>
+                                  handleDayChange(col.id, e.target.value)
+                                }
+                                style={{ fontSize: "13px" }}
+                                className="w-full border border-slate-300 rounded-lg px-2 py-1.5 bg-slate-50 text-slate-700 font-semibold"
+                              >
+                                {DAYS.map((d) => {
+                                  const t = teachers.find(
+                                    (t) => t.name === col.selectedTeacher,
+                                  );
+                                  const hasDay = t ? !!t.schedule[d] : true;
+                                  return (
+                                    <option
+                                      key={d}
+                                      value={d}
+                                      disabled={!hasDay}
+                                    >
+                                      {d}
+                                      {!hasDay ? " (no data)" : ""}
+                                    </option>
+                                  );
+                                })}
+                              </select>
+                              {col.selectedTeacher && (
+                                <div
+                                  className="mt-2 text-center font-bold text-blue-700 truncate"
+                                  style={{ fontSize: "13px" }}
+                                >
+                                  📌 {col.selectedTeacher}
+                                </div>
+                              )}
+                            </td>
+                          ))}
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        {PERIODS.map((period, pIdx) => (
+                          <React.Fragment key={pIdx}>
+                            {/* CLASS ROW */}
+                            <tr>
+                              <td
+                                rowSpan={3}
+                                className="border border-slate-300 text-center bg-slate-900 text-white font-bold px-1 py-2"
+                                style={{ width: "50px" }}
+                              >
+                                <div
+                                  style={{ fontSize: "15px" }}
+                                  className="font-extrabold"
+                                >
+                                  {period.label}
+                                </div>
+                              </td>
+                              <td
+                                rowSpan={3}
+                                className="border border-slate-300 text-center bg-slate-800 text-slate-300 px-1 py-2"
+                                style={{ width: "70px", fontSize: "11px" }}
+                              >
+                                {period.time}
+                              </td>
+                              <td
+                                className="border border-slate-300 px-2 py-2 font-bold text-amber-800 uppercase bg-amber-50 whitespace-nowrap"
+                                style={{ fontSize: "13px", width: "70px" }}
+                              >
+                                📚 Class
+                              </td>
+                              {columns.map((col) => {
+                                const classVal = col.classValues[pIdx] ?? "";
+                                const isFree =
+                                  col.selectedTeacher &&
+                                  (classVal.trim() === "" ||
+                                    classVal.trim().toLowerCase() === "free");
+                                return (
+                                  <td
+                                    key={col.id}
+                                    className="border border-slate-300 px-2 py-1"
+                                  >
+                                    {isFree ? (
+                                      <div
+                                        className="w-full text-center font-bold px-2 py-2 rounded-md bg-slate-100 text-slate-400 border-2 border-dashed border-slate-300"
+                                        style={{ fontSize: "14px" }}
+                                      >
+                                        Free
+                                      </div>
+                                    ) : (
+                                      <input
+                                        type="text"
+                                        value={classVal}
+                                        onChange={(e) =>
+                                          updateClassValue(
+                                            col.id,
+                                            pIdx,
+                                            e.target.value,
+                                          )
+                                        }
+                                        placeholder={
+                                          col.selectedTeacher ? "" : "—"
+                                        }
+                                        style={{ fontSize: "15px" }}
+                                        className={`w-full text-center font-extrabold px-2 py-2 rounded-md border-2 focus:outline-none ${classVal ? "bg-blue-50 border-blue-400 text-blue-900" : "bg-white border-slate-200 text-slate-300"}`}
+                                      />
+                                    )}
+                                  </td>
+                                );
+                              })}
+                            </tr>
+
+                            {/* SUB ROW */}
+                            <tr>
+                              <td
+                                className="border border-slate-300 px-2 py-2 font-bold text-green-800 uppercase bg-green-50 whitespace-nowrap"
+                                style={{ fontSize: "13px" }}
+                              >
+                                👤 Sub.
+                              </td>
+                              {columns.map((col) => {
+                                const classVal = col.classValues[pIdx] ?? "";
+                                const isFree = col.selectedTeacher
+                                  ? classVal.trim() === "" ||
+                                    classVal.trim().toLowerCase() === "free"
+                                  : true;
+                                const avail = getAvailableSubstitutes(
+                                  teachers,
+                                  columns,
+                                  col.id,
+                                  pIdx,
+                                  col.selectedDay,
+                                );
+                                const cur = col.substituteTeacher[pIdx] || "";
+                                const isValid =
+                                  cur && avail.some((t) => t.name === cur);
+                                return (
+                                  <td
+                                    key={col.id}
+                                    className="border border-slate-300 px-2 py-1"
+                                  >
+                                    {isFree || !col.selectedTeacher ? (
+                                      <div
+                                        className="w-full text-center text-slate-300 italic py-2"
+                                        style={{ fontSize: "13px" }}
+                                      >
+                                        — Free —
+                                      </div>
+                                    ) : (
+                                      <div>
+                                        <select
+                                          value={cur}
+                                          onChange={(e) =>
+                                            updateSubstitute(
+                                              col.id,
+                                              pIdx,
+                                              e.target.value,
+                                            )
+                                          }
+                                          style={{ fontSize: "13px" }}
+                                          className={`w-full border rounded-md px-2 py-2 bg-white focus:outline-none focus:ring-1 focus:ring-green-400 ${cur ? "border-green-400 bg-green-50 text-green-800 font-semibold" : "border-slate-300"}`}
+                                        >
+                                          <option value="">
+                                            {avail.length === 0
+                                              ? "⚠️ No free teacher"
+                                              : `-- Select Sub (${avail.length} free) --`}
+                                          </option>
+                                          {cur && !isValid && (
+                                            <option
+                                              value={cur}
+                                              style={{ color: "orange" }}
+                                            >
+                                              ⚠️ {cur} (now busy)
+                                            </option>
+                                          )}
+                                          {avail.map((t) => (
+                                            <option key={t.name} value={t.name}>
+                                              {t.name} ({t.freeBefore},
+                                              {t.freeAfter})
+                                            </option>
+                                          ))}
+                                        </select>
+                                        <div className="mt-1 flex justify-between px-1">
+                                          {avail.length === 0 ? (
+                                            <span
+                                              style={{ fontSize: "12px" }}
+                                              className="text-red-500 font-semibold"
+                                            >
+                                              ⚠️ Koi free nahi!
+                                            </span>
+                                          ) : (
+                                            <span
+                                              style={{ fontSize: "12px" }}
+                                              className="text-green-600"
+                                            >
+                                              {avail.length} available
+                                            </span>
+                                          )}
+                                          <span
+                                            style={{ fontSize: "11px" }}
+                                            className="text-slate-400"
+                                          >
+                                            (before,after)
+                                          </span>
+                                        </div>
+                                      </div>
+                                    )}
+                                  </td>
+                                );
+                              })}
+                            </tr>
+
+                            {/* SIGN ROW */}
+                            <tr>
+                              <td
+                                className="border border-slate-300 px-2 py-2 font-bold text-purple-800 uppercase bg-purple-50 whitespace-nowrap"
+                                style={{ fontSize: "13px" }}
+                              >
+                                ✍️ Sign
+                              </td>
+                              {columns.map((col) => {
+                                const cv = col.classValues[pIdx] ?? "";
+                                const isFree =
+                                  cv.trim() === "" ||
+                                  cv.trim().toLowerCase() === "free";
+                                return (
+                                  <td
+                                    key={col.id}
+                                    className={`border border-slate-300 px-2 py-6 ${isFree ? "bg-slate-50" : ""}`}
+                                  ></td>
+                                );
+                              })}
+                            </tr>
+
+                            {/* BREAK ROW */}
+                            {pIdx === BREAK_AFTER_IDX && (
+                              <tr>
+                                <td
+                                  colSpan={3 + columns.length}
+                                  className="border border-yellow-400 text-center font-bold py-2"
+                                  style={{
+                                    background: "#fef9c3",
+                                    color: "#854d0e",
+                                    fontSize: "13px",
+                                  }}
+                                >
+                                  ━━━ MAJOR BREAK (12:05 – 12:25) ━━━
+                                </td>
+                              </tr>
+                            )}
+                          </React.Fragment>
+                        ))}
+                      </tbody>
+
+                      <tfoot>
+                        <tr className="bg-slate-100">
+                          <td
+                            colSpan={3 + columns.length}
+                            className="border border-slate-300 px-4 py-3 font-semibold text-slate-600"
+                            style={{ fontSize: "14px" }}
+                          >
+                            <div className="flex justify-between">
+                              <span>PRINCIPAL</span>
+                              <span>TIME-TABLE ADJUSTMENT INCHARGE</span>
+                            </div>
+                          </td>
+                        </tr>
+                      </tfoot>
+                    </table>
+                  </div>
+
+                  <div
+                    className="mt-4 flex flex-wrap gap-3"
+                    style={{ fontSize: "13px", color: "#64748b" }}
+                  >
+                    <span>✅ Sirf free teachers dikhenge</span>
+                    <span>
+                      📊 <strong>(3,2)</strong> = 3 free before break, 2 after
+                    </span>
+                    <span>🖨️ Print = school header + clean table</span>
+                  </div>
+                </div>
+              )}
+
+              {/* Empty state */}
+              {!loaded && (
+                <div className="bg-white rounded-xl border border-dashed border-slate-300 p-10 text-center">
+                  <div className="w-16 h-16 bg-slate-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <svg
+                      className="w-8 h-8 text-slate-400"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={1.5}
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M3.375 19.5h17.25M3.375 19.5a1.125 1.125 0 01-1.125-1.125v-1.5c0-.621.504-1.125 1.125-1.125m17.25 2.75a1.125 1.125 0 001.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125m-17.25 0h17.25"
+                      />
+                    </svg>
+                  </div>
+                  <h3
+                    style={{ fontSize: "18px" }}
+                    className="text-slate-700 font-bold mb-2"
+                  >
+                    📋 Load a Google Sheet to begin
+                  </h3>
+                  <p
+                    style={{ fontSize: "14px" }}
+                    className="text-slate-400 max-w-sm mx-auto"
+                  >
+                    Sheet publicly shared honi chahiye — "Anyone with link →
+                    Viewer"
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<App />);
+    </script>
+  </body>
+</html>
